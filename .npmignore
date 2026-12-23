@@ -29,3 +29,4 @@ tsconfig-cjs.json
 vitest.config.ts
 easy-cli.iml
 tsdown.config.ts
+MIGRATION.md
