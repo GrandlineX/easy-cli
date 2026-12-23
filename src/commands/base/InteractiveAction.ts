@@ -115,6 +115,7 @@ export default class InteractiveAction extends ShellCommand {
       for (const prop of uParam) {
         switch (prop.type) {
           case 'null':
+          case 'boolean':
             options[prop.key] = await validation({
               promise: async () =>
                 confirm({
@@ -218,16 +219,7 @@ export default class InteractiveAction extends ShellCommand {
 
             break;
           default:
-            options[prop.key] = await validation({
-              promise: async () =>
-                select<string>({
-                  message: prop.description ?? prop.key,
-                  default: await getStringOrUndefined(prop.default),
-                  choices: [],
-                  pageSize: this.handler.getPageSize(),
-                }),
-              validate: prop.validate,
-            });
+            throw this.lError('Unknown type of parameter');
         }
       }
       this.debug(JSON.stringify(options));
@@ -237,6 +229,9 @@ export default class InteractiveAction extends ShellCommand {
             if (options[key]) {
               args.param.set(key, null);
             }
+            break;
+          case 'boolean':
+            args.param.set(key, options[key]);
             break;
           case 'number':
             if (options[key] !== '') {

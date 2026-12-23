@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 ## [4.0.0-alpha.1] - Unreleased
 ### Changed
 - Breaking: needs exactly `@grandlinex/core` 4.0.0-alpha.1
+### Fixed
+- The interactive mode asks for parameters of the type `boolean`, before it showed a list without entries
+- The message after an error names your `cmdName` instead of always `easy-script`
 
 ## [3.0.1 - 3.0.3] - 2026-09-17
 First version 3 on npm.

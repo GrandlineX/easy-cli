@@ -150,7 +150,7 @@ export default abstract class CommandHandler<X = any>
       throw this.lError(`Unknown command ${list[0]}`);
     } catch (e) {
       this.error(
-        'Exit with error! Run "easy-script --help" for more information',
+        `Exit with error! Run "${this.cmdName} --help" for more information`,
       );
       process.exit(1);
     }
