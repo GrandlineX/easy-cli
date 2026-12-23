@@ -1,6 +1,10 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## [4.0.0-alpha.1] - Unreleased
+### Changed
+- Breaking: needs exactly `@grandlinex/core` 4.0.0-alpha.1
+
 ## [3.0.1 - 3.0.3] - 2026-09-17
 First version 3 on npm.
 Contains breaking changes, see [MIGRATION.md](MIGRATION.md).
