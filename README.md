@@ -1,31 +1,75 @@
 # GrandLineX Easy-CLI
 
-> Library for creating interactive command line tools
+> Command line tools with checked options and an interactive mode
 
+[![npm](https://img.shields.io/npm/v/@grandlinex/easy-cli?logo=npm)](https://www.npmjs.com/package/@grandlinex/easy-cli)
+[![GitHub](https://img.shields.io/badge/GitHub-easy--cli-181717?logo=github)](https://github.com/GrandlineX/easy-cli)
+[![License](https://img.shields.io/npm/l/@grandlinex/easy-cli)](LICENSE)
 
-## Description
+[![Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=GrandlineX_easy-cli&metric=alert_status)](https://sonarcloud.io/summary/overall?id=GrandlineX_easy-cli)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=GrandlineX_easy-cli&metric=coverage)](https://sonarcloud.io/summary/overall?id=GrandlineX_easy-cli)
+[![Reliability](https://sonarcloud.io/api/project_badges/measure?project=GrandlineX_easy-cli&metric=reliability_rating)](https://sonarcloud.io/summary/overall?id=GrandlineX_easy-cli)
+[![Security](https://sonarcloud.io/api/project_badges/measure?project=GrandlineX_easy-cli&metric=security_rating)](https://sonarcloud.io/summary/overall?id=GrandlineX_easy-cli)
+[![Maintainability](https://sonarcloud.io/api/project_badges/measure?project=GrandlineX_easy-cli&metric=sqale_rating)](https://sonarcloud.io/summary/overall?id=GrandlineX_easy-cli)
 
-GrandLineX is an out-of-the-box server framework for ElectronJs and ExpressJs.
+**[Documentation](https://www.grandlinex.com/docs/packages/easy-cli/)** · [API reference](https://www.grandlinex.com/easy-cli/) · [Changelog](CHANGELOG.md) · [Migration](MIGRATION.md)
 
+Part of [GrandLineX](https://www.grandlinex.com/), a modular TypeScript framework for servers and desktop apps.
 
-[![GitHub](https://badge.fury.io/gh/grandlinex%2Feasy-cli.svg)](https://github.com/GrandlineX/easy-cli)
-[![NPM](https://img.shields.io/static/v1?label=NPM&message=Package&color=red&logo=NPM)](https://www.npmjs.com/package/@grandlinex/easy-cli)
-![TS](https://img.shields.io/static/v1?label=Language&message=TypeScript&color=blue&logo=TypeScript)
+> **Version 4 is an alpha version.** Install it with the tag `alpha`, without it npm installs
+> the latest stable version. All GrandLineX packages need the same major and minor version.
 
-### Status
-![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=GrandlineX_easy-cli&metric=alert_status)
-![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=GrandlineX_easy-cli&metric=security_rating)
-![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=GrandlineX_easy-cli&metric=sqale_rating)
-![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=GrandlineX_easy-cli&metric=reliability_rating)
-![Coverage](https://sonarcloud.io/api/project_badges/measure?project=GrandlineX_easy-cli&metric=coverage)
+## Install
 
-### Issues
-![Bugs](https://sonarcloud.io/api/project_badges/measure?project=GrandlineX_easy-cli&metric=bugs)
-![Vulnerabilities](https://sonarcloud.io/api/project_badges/measure?project=GrandlineX_easy-cli&metric=vulnerabilities)
-![Code Smells](https://sonarcloud.io/api/project_badges/measure?project=GrandlineX_easy-cli&metric=code_smells)
+```sh
+npm install @grandlinex/easy-cli@alpha
+```
 
+The package is an ES module, so your project needs `"type": "module"`.
 
+## Usage
 
-## Documentation
-- [Documentation](https://grandlinex.github.io/easy-cli/) 
-- [GrandLineX Docs](https://grandlinex.github.io/docs/)
+```ts
+import {
+  CommandHandler,
+  type IArgs,
+  ShellCommand,
+  type ShellCommandParentProps,
+} from '@grandlinex/easy-cli';
+
+class GreetCommand extends ShellCommand {
+  constructor(props: ShellCommandParentProps) {
+    super({
+      ...props,
+      name: 'greet',
+      description: 'Greet somebody',
+      properties: [{ key: 'name', type: 'string', required: true }],
+    });
+  }
+
+  async run(args: IArgs) {
+    console.log(`Hello ${args.getParameter<string>('name')}`);
+    return true;
+  }
+}
+
+class HelloCli extends CommandHandler {
+  constructor() {
+    super({ cmdName: 'hello', defaultInteractive: true });
+    this.addCmd((props) => [new GreetCommand(props)]);
+  }
+}
+
+await new HelloCli().run();
+```
+
+```sh
+npx tsx cli.ts greet --name=Ada
+npx tsx cli.ts --help
+```
+
+Without a command, `defaultInteractive` asks for the command and its values.
+
+## License
+
+[BSD-3-Clause](LICENSE)

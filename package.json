@@ -1,7 +1,7 @@
 {
   "name": "@grandlinex/easy-cli",
   "version": "4.0.0-alpha.1",
-  "description": "Cli lib to perform common tasks",
+  "description": "Command line tools with checked options and an interactive mode",
   "private": false,
   "keywords": [
     "TypeDoc",
@@ -64,12 +64,18 @@
     "@vitest/coverage-v8": "4.1.10",
     "typescript": "6.0.3"
   },
-  "homepage": "https://www.grandlinex.com/",
+  "homepage": "https://www.grandlinex.com/docs/packages/easy-cli/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/GrandlineX/easy-cli.git"
+    "url": "git+https://github.com/GrandlineX/easy-cli.git"
   },
   "engines": {
     "node": ">=22.0.0"
+  },
+  "bugs": {
+    "url": "https://github.com/GrandlineX/easy-cli/issues"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
