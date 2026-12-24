@@ -1,14 +1,11 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [4.0.0] - 2026-12-24
 ### Changed
-- The npm package no longer contains `MIGRATION.md`, it is in the repository
-
-## [4.0.0-alpha.1] - Unreleased
-### Changed
-- Breaking: needs exactly `@grandlinex/core` 4.0.0-alpha.1
+- Breaking: needs `@grandlinex/core` 4.0, any patch version
 - The README describes installation, use and settings, and links to the new documentation
+- The npm package no longer contains `MIGRATION.md`, it is in the repository
 ### Fixed
 - The interactive mode asks for parameters of the type `boolean`, before it showed a list without entries
 - The message after an error names your `cmdName` instead of always `easy-script`

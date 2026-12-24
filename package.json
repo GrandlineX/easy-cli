@@ -1,6 +1,6 @@
 {
   "name": "@grandlinex/easy-cli",
-  "version": "4.0.0-alpha.1",
+  "version": "4.0.0",
   "description": "Command line tools with checked options and an interactive mode",
   "private": false,
   "keywords": [
@@ -39,7 +39,7 @@
   },
   "license": "BSD-3-Clause",
   "dependencies": {
-    "@grandlinex/core": "4.0.0-alpha.1",
+    "@grandlinex/core": "~4.0.0",
     "moment": "2.30.1"
   },
   "peerDependencies": {
