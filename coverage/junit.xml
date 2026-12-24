@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="12" failures="0" errors="0" time="0.017368757">
+    <testsuite name="tests/fixes.test.ts" timestamp="2026-12-24T01:32:37.798Z" hostname="ip-10-0-138-51" tests="5" failures="0" errors="0" skipped="0" time="0.010784197">
+        <testcase classname="tests/fixes.test.ts" name="interactive mode &gt; asks for a boolean: true" time="0.00592021">
+            <system-out>
+[32m[I](interactive) CMD -&gt; easy-script paint --color=true[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="tests/fixes.test.ts" name="interactive mode &gt; asks for a boolean: false" time="0.000541618">
+            <system-out>
+[32m[I](interactive) CMD -&gt; easy-script paint --color=false[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="tests/fixes.test.ts" name="interactive mode &gt; uses default and validate of a boolean" time="0.000834691">
+            <system-out>
+[31m[E](interactive) Only color[0m
+
+[32m[I](interactive) CMD -&gt; easy-script paint --color=true[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="tests/fixes.test.ts" name="error message &gt; cmdName my-tool" time="0.001095207">
+            <system-out>
+[31m[E](my-tool) G-ERR:,Unknown command unknown[0m
+[31m[E](my-tool) Exit with error! Run &quot;my-tool --help&quot; for more information[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="tests/fixes.test.ts" name="error message &gt; cmdName undefined" time="0.000686197">
+            <system-out>
+[31m[E](easy-script) G-ERR:,Unknown command unknown[0m
+[31m[E](easy-script) Exit with error! Run &quot;easy-script --help&quot; for more information[0m
+
+            </system-out>
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/start.test.ts" timestamp="2026-12-24T01:32:37.800Z" hostname="ip-10-0-138-51" tests="7" failures="0" errors="0" skipped="0" time="0.00658456">
+        <testcase classname="tests/start.test.ts" name="Parser &gt; Basic cmd" time="0.002720802">
+            <system-out>
+[35m[D][2026-12-24 01:32:37](parser) Parameter length: 1[0m
+[35m[D][2026-12-24 01:32:37](parser) Cmd List: [0m
+[35m[D][2026-12-24 01:32:37](parser) Parameter: interactive = null (object)[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="tests/start.test.ts" name="Parser &gt; Basic cmd invalid wrong order" time="0.000515384">
+            <system-out>
+[31m[E][2026-12-24 01:32:37](parser) G-ERR:,Invalid option: args. For cmd --someparam=any args[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="tests/start.test.ts" name="Parser &gt; Basic cmd invalid duplicated" time="0.000631117">
+            <system-out>
+[31m[E][2026-12-24 01:32:37](parser) G-ERR:,Duplicated option: --someparam=other. For cmd --someparam=any --someparam=other[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="tests/start.test.ts" name="Parser &gt; Full param list" time="0.000347329">
+            <system-out>
+[35m[D][2026-12-24 01:32:37](parser) Parameter length: 5[0m
+[35m[D][2026-12-24 01:32:37](parser) Cmd List: first second[0m
+[35m[D][2026-12-24 01:32:37](parser) Parameter: boolT = true (boolean)[0m
+[35m[D][2026-12-24 01:32:37](parser) Parameter: boolF = false (boolean)[0m
+[35m[D][2026-12-24 01:32:37](parser) Parameter: num1 = 1 (number)[0m
+[35m[D][2026-12-24 01:32:37](parser) Parameter: num2 = 1.1 (number)[0m
+[35m[D][2026-12-24 01:32:37](parser) Parameter: without = null (object)[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="tests/start.test.ts" name="Parser &gt; Long URL" time="0.000272005">
+            <system-out>
+[35m[D][2026-12-24 01:32:37](parser) Parameter length: 1[0m
+[35m[D][2026-12-24 01:32:37](parser) Cmd List: download[0m
+[35m[D][2026-12-24 01:32:37](parser) Parameter: url = https://www.demo.tv/videos/12345?filter=archives&amp;sort=time (string)[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="tests/start.test.ts" name="Parser &gt; Long bad URL " time="0.000233272">
+            <system-out>
+[31m[E][2026-12-24 01:32:37](parser) G-ERR:,Invalid option: https://www.demo.tv/videos/12345?filter=archives&amp;sort=time. For cmd download --url https://www.demo.tv/videos/12345?filter=archives&amp;sort=time[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="tests/start.test.ts" name="Parser &gt; Some Wrapped Text" time="0.000209965">
+            <system-out>
+[35m[D][2026-12-24 01:32:37](parser) Parameter length: 1[0m
+[35m[D][2026-12-24 01:32:37](parser) Cmd List: texttest[0m
+[35m[D][2026-12-24 01:32:37](parser) Parameter: title = 1234 abcs (string)[0m
+
+            </system-out>
+        </testcase>
+    </testsuite>
+</testsuites>

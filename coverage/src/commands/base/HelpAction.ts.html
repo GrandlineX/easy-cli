@@ -23,30 +23,30 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
+                <span class="strong">3.57% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>0/28</span>
+                <span class='fraction'>1/28</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">0% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>0/13</span>
+                <span class='fraction'>0/15</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
+                <span class="strong">16.66% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>0/6</span>
+                <span class='fraction'>1/6</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
+                <span class="strong">3.7% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>0/27</span>
+                <span class='fraction'>1/27</span>
             </div>
         
             
@@ -156,7 +156,7 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">5x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -233,14 +233,14 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import {
   ShellCommand,
-  ShellCommandParentProps,
+  type ShellCommandParentProps,
 } from '../../class/ShellComand.js';
 import getVersion from '../../utils/Version.js';
 import { StricktOption } from '../../lib/types.js';
 &nbsp;
 export default class HelpAction extends ShellCommand {
-<span class="fstat-no" title="function not covered" >  constructor(p</span>rops: ShellCommandParentProps) {
-<span class="cstat-no" title="statement not covered" >    super({</span>
+  constructor(props: ShellCommandParentProps) {
+    super({
       ...props,
       name: 'help',
       description: 'Print command list and help text',
@@ -254,15 +254,15 @@ export default class HelpAction extends ShellCommand {
     });
   }
 &nbsp;
-  private <span class="fstat-no" title="function not covered" >space(</span>n: number): string {
+  private <span class="fstat-no" title="function not covered" >sp</span>ace(n: number): string {
 <span class="cstat-no" title="statement not covered" >    return '  '.repeat(n);</span>
   }
 &nbsp;
-  private <span class="fstat-no" title="function not covered" >async </span>inspectCmd(c: ShellCommand) {
+<span class="fstat-no" title="function not covered" >  private async i</span>nspectCmd(c: ShellCommand) {
 <span class="cstat-no" title="statement not covered" >    this.info(`${this.space(c.level + 1)}${c.name}: ${c.description}`);</span>
 <span class="cstat-no" title="statement not covered" >    await Promise.all(</span>
       c.properties.map(
-<span class="fstat-no" title="function not covered" >        async </span>({ key, type, required, description, options }) =&gt; {
+<span class="fstat-no" title="function not covered" >        as</span>ync ({ key, type, required, description, options }) =&gt; {
           let t;
 <span class="cstat-no" title="statement not covered" >          switch (type) {</span>
             case 'string':
@@ -283,9 +283,9 @@ export default class HelpAction extends ShellCommand {
               required ? '(required)' : '(optional)'
             } ${description ? `: ${description}` : ''}`,
           );
-<span class="cstat-no" title="statement not covered" >          <span class="missing-if-branch" title="if path not taken" >I</span>if (options) {</span>
+<span class="cstat-no" title="statement not covered" >          if (options) {</span>
 <span class="cstat-no" title="statement not covered" >            this.info(`${this.space(c.level + 3)} Options:`);</span>
-<span class="cstat-no" title="statement not covered" >            (await StricktOption(options, this.handler)).forEach(<span class="fstat-no" title="function not covered" >(o</span>) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >            (await StricktOption(options, this.handler)).<span class="fstat-no" title="function not covered" >forEach((o</span>) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >              this.info(</span>
                 `${this.space(c.level + 4)}${o.key}${
                   o.description ? ` : ${o.description}` : ''
@@ -299,10 +299,10 @@ export default class HelpAction extends ShellCommand {
 <span class="cstat-no" title="statement not covered" >    for (const cmd of c.subCommands) {</span>
 <span class="cstat-no" title="statement not covered" >      await this.inspectCmd(cmd);</span>
     }
-<span class="cstat-no" title="statement not covered" >    <span class="missing-if-branch" title="if path not taken" >I</span>if (c.level === 0) <span class="cstat-no" title="statement not covered" >this.info('---------------------------------');</span></span>
+<span class="cstat-no" title="statement not covered" >    if (c.level === 0) <span class="cstat-no" title="statement not covered" >this.info('---------------------------------');</span></span>
   }
 &nbsp;
-<span class="fstat-no" title="function not covered" >  async </span>run(): Promise&lt;boolean&gt; {
+<span class="fstat-no" title="function not covered" >  as</span>ync run(): Promise&lt;boolean&gt; {
 <span class="cstat-no" title="statement not covered" >    this.info(`Help for ${this.handler.getCmdName()} (v${getVersion()}):`);</span>
 <span class="cstat-no" title="statement not covered" >    this.info('---------------------------------');</span>
 <span class="cstat-no" title="statement not covered" >    this.info(</span>
@@ -322,7 +322,7 @@ export default class HelpAction extends ShellCommand {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-08-11T03:11:50.320Z
+                at 2026-12-24T01:32:37.810Z
             </div>
         <script src="../../../prettify.js"></script>
         <script>

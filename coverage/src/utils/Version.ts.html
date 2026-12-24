@@ -3,7 +3,7 @@
 <html lang="en">
 
 <head>
-    <title>Code coverage report for src/class/InteractionArgs.ts</title>
+    <title>Code coverage report for src/utils/Version.ts</title>
     <meta charset="utf-8" />
     <link rel="stylesheet" href="../../prettify.css" />
     <link rel="stylesheet" href="../../base.css" />
@@ -19,34 +19,34 @@
 <body>
 <div class='wrapper'>
     <div class='pad1'>
-        <h1><a href="../../index.html">All files</a> / <a href="index.html">src/class</a> InteractionArgs.ts</h1>
+        <h1><a href="../../index.html">All files</a> / <a href="index.html">src/utils</a> Version.ts</h1>
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">0% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>0/7</span>
+                <span class='fraction'>0/11</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">100% </span>
+                <span class="strong">0% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>0/0</span>
+                <span class='fraction'>0/8</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">0% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>0/6</span>
+                <span class='fraction'>0/1</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">0% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>0/7</span>
+                <span class='fraction'>0/11</span>
             </div>
         
             
@@ -93,11 +93,11 @@
 <a name='L28'></a><a href='#L28'>28</a>
 <a name='L29'></a><a href='#L29'>29</a>
 <a name='L30'></a><a href='#L30'>30</a>
-<a name='L31'></a><a href='#L31'>31</a>
-<a name='L32'></a><a href='#L32'>32</a>
-<a name='L33'></a><a href='#L33'>33</a>
-<a name='L34'></a><a href='#L34'>34</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L31'></a><a href='#L31'>31</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -106,61 +106,52 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import { CMap } from '@grandlinex/core';
-import { IArgs, ParamTypeRaw } from '../lib/types.js';
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import Path from 'path';
+import * as fs from 'fs';
 &nbsp;
-export default class InteractionArgs implements IArgs {
-  cmd: string[];
-&nbsp;
-  param: CMap&lt;string, ParamTypeRaw&gt;;
-&nbsp;
-<span class="fstat-no" title="function not covered" >  constructor() {</span>
-<span class="cstat-no" title="statement not covered" >    this.cmd = [];</span>
-<span class="cstat-no" title="statement not covered" >    this.param = new CMap();</span>
+export default function <span class="fstat-no" title="function not covered" >getVersion(): string {</span>
+  const parentFile = <span class="cstat-no" title="statement not covered" >Path.join(</span>
+    import.meta.dirname,
+    '..',
+    '..',
+    '..',
+    '..',
+    'package.json',
+  );
+  const file = <span class="cstat-no" title="statement not covered" >Path.join(import.meta.dirname, '..', 'package.json');</span>
+  let pck;
+<span class="cstat-no" title="statement not covered" >  if (fs.existsSync(parentFile)) {</span>
+<span class="cstat-no" title="statement not covered" >    pck = fs.readFileSync(parentFile, {</span>
+      encoding: 'utf8',
+    });
+    const json = <span class="cstat-no" title="statement not covered" >JSON.parse(pck);</span>
+<span class="cstat-no" title="statement not covered" >    return json.version || '0.0.0';</span>
   }
-&nbsp;
-<span class="fstat-no" title="function not covered" >  getCmdList(</span>): string[] {
-<span class="cstat-no" title="statement not covered" >    return this.cmd;</span>
+<span class="cstat-no" title="statement not covered" >  if (file) {</span>
+<span class="cstat-no" title="statement not covered" >    pck = fs.readFileSync(file, {</span>
+      encoding: 'utf8',
+    });
+    const json = <span class="cstat-no" title="statement not covered" >JSON.parse(pck);</span>
+<span class="cstat-no" title="statement not covered" >    return json.version || '0.0.0';</span>
   }
-&nbsp;
-<span class="fstat-no" title="function not covered" >  getLength(</span>): number {
-<span class="cstat-no" title="statement not covered" >    return this.param.size;</span>
-  }
-&nbsp;
-<span class="fstat-no" title="function not covered" >  getParameters(</span>): CMap&lt;string, ParamTypeRaw&gt; {
-<span class="cstat-no" title="statement not covered" >    return this.param;</span>
-  }
-&nbsp;
-<span class="fstat-no" title="function not covered" >  getParameter&lt;</span>T = ParamTypeRaw | undefined&gt;(key: string): T {
-<span class="cstat-no" title="statement not covered" >    return this.param.get(key) as T;</span>
-  }
-&nbsp;
-<span class="fstat-no" title="function not covered" >  getParameterNull(</span>key: string): boolean {
-<span class="cstat-no" title="statement not covered" >    return this.param.get(key) === null;</span>
-  }
+<span class="cstat-no" title="statement not covered" >  return '0.0.0';</span>
 }
 &nbsp;</pre></td></tr></table></pre>
 
@@ -169,7 +160,7 @@ export default class InteractionArgs implements IArgs {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-08-11T03:11:50.342Z
+                at 2026-12-24T01:32:37.810Z
             </div>
         <script src="../../prettify.js"></script>
         <script>
